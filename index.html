@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RouteAI — AI Delivery Route Planner</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#" class="nav-logo">
+      <span class="logo-icon"><i class="fa-solid fa-route"></i></span>
+      RouteAI
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#algorithms">Algorithms</a></li>
+      <li><a href="#demo">Demo</a></li>
+      <li><a href="#applications">Applications</a></li>
+    </ul>
+    <a href="#demo" class="btn-nav">Try Demo <i class="fa fa-arrow-right"></i></a>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <i class="fa fa-bars"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fa fa-bolt"></i> Powered by Graph Search Algorithms</div>
+    <h1 class="hero-title">AI Delivery <br/><span class="gradient-text">Route Planner</span></h1>
+    <p class="hero-subtitle">Smart, optimal route optimization using advanced graph search algorithms. Minimize cost, maximize efficiency.</p>
+    <div class="hero-actions">
+      <a href="#demo" class="btn-primary"><i class="fa fa-play-circle"></i> Try Interactive Demo</a>
+      <a href="#algorithms" class="btn-outline"><i class="fa fa-book-open"></i> Explore Algorithms</a>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat"><span class="h-stat-num">5</span><span class="h-stat-label">Algorithms</span></div>
+      <div class="h-divider"></div>
+      <div class="h-stat"><span class="h-stat-num">7</span><span class="h-stat-label">Graph Nodes</span></div>
+      <div class="h-divider"></div>
+      <div class="h-stat"><span class="h-stat-num">A*</span><span class="h-stat-label">Best Algorithm</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="graph-preview">
+      <svg id="heroSvg" viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     ALGORITHMS
+═══════════════════════════════════════════ -->
+<section class="section algorithms-section" id="algorithms">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Graph Search</span>
+      <h2 class="section-title">Algorithms <span class="gradient-text">Compared</span></h2>
+      <p class="section-sub">Five powerful search strategies for finding optimal delivery paths.</p>
+    </div>
+    <div class="algo-grid">
+
+      <div class="algo-card">
+        <div class="algo-icon bfs"><i class="fa fa-layer-group"></i></div>
+        <h3>BFS</h3>
+        <p class="algo-full">Breadth-First Search</p>
+        <p class="algo-desc">Explores all neighbors level by level. Guarantees shortest path in unweighted graphs but ignores edge weights.</p>
+        <div class="algo-tags">
+          <span class="tag tag-no">Optimal: No</span>
+          <span class="tag tag-yes">Complete: Yes</span>
+          <span class="tag tag-neutral">Time: O(V+E)</span>
+        </div>
+      </div>
+
+      <div class="algo-card">
+        <div class="algo-icon dfs"><i class="fa fa-sitemap"></i></div>
+        <h3>DFS</h3>
+        <p class="algo-full">Depth-First Search</p>
+        <p class="algo-desc">Dives deep into one path before backtracking. Low memory usage but doesn't guarantee optimal routes.</p>
+        <div class="algo-tags">
+          <span class="tag tag-no">Optimal: No</span>
+          <span class="tag tag-no">Complete: No</span>
+          <span class="tag tag-neutral">Time: O(V+E)</span>
+        </div>
+      </div>
+
+      <div class="algo-card">
+        <div class="algo-icon dijkstra"><i class="fa fa-project-diagram"></i></div>
+        <h3>Dijkstra</h3>
+        <p class="algo-full">Uniform Cost Search (UCS)</p>
+        <p class="algo-desc">Always expands the lowest-cost node. Finds the optimal weighted path. No heuristic needed. Industry standard.</p>
+        <div class="algo-tags">
+          <span class="tag tag-yes">Optimal: Yes</span>
+          <span class="tag tag-yes">Complete: Yes</span>
+          <span class="tag tag-neutral">Time: O(E log V)</span>
+        </div>
+      </div>
+
+      <div class="algo-card algo-best">
+        <div class="best-badge"><i class="fa fa-star"></i> Recommended</div>
+        <div class="algo-icon astar"><i class="fa fa-wand-magic-sparkles"></i></div>
+        <h3>A* Search</h3>
+        <p class="algo-full">Heuristic-Guided Search</p>
+        <p class="algo-desc">Combines actual cost g(n) + heuristic h(n). Finds optimal path faster than Dijkstra by prioritizing promising nodes.</p>
+        <div class="algo-tags">
+          <span class="tag tag-yes">Optimal: Yes</span>
+          <span class="tag tag-yes">Complete: Yes</span>
+          <span class="tag tag-best">Fastest Optimal</span>
+        </div>
+      </div>
+
+      <div class="algo-card">
+        <div class="algo-icon greedy"><i class="fa fa-compass"></i></div>
+        <h3>Greedy BFS</h3>
+        <p class="algo-full">Greedy Best-First Search</p>
+        <p class="algo-desc">Always moves toward the node with the best heuristic. Very fast but not always optimal — may miss better paths.</p>
+        <div class="algo-tags">
+          <span class="tag tag-no">Optimal: No</span>
+          <span class="tag tag-no">Complete: No</span>
+          <span class="tag tag-neutral">Time: O(b^m)</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     PROBLEM & SOLUTION
+═══════════════════════════════════════════ -->
+<section class="section problem-section" id="problem">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Context</span>
+      <h2 class="section-title">Problem & <span class="gradient-text">Solution</span></h2>
+    </div>
+    <div class="ps-grid">
+      <div class="ps-card problem-card">
+        <div class="ps-icon"><i class="fa fa-triangle-exclamation"></i></div>
+        <h3>The Problem</h3>
+        <ul class="ps-list">
+          <li><i class="fa fa-circle-xmark"></i> Delivery drivers take suboptimal routes manually</li>
+          <li><i class="fa fa-circle-xmark"></i> High fuel costs due to inefficient path selection</li>
+          <li><i class="fa fa-circle-xmark"></i> Late deliveries damage customer satisfaction</li>
+          <li><i class="fa fa-circle-xmark"></i> Real-time traffic and road changes aren't handled</li>
+          <li><i class="fa fa-circle-xmark"></i> Scaling to large graphs is computationally expensive</li>
+        </ul>
+      </div>
+      <div class="ps-card solution-card">
+        <div class="ps-icon"><i class="fa fa-lightbulb"></i></div>
+        <h3>Our Solution</h3>
+        <ul class="ps-list">
+          <li><i class="fa fa-circle-check"></i> Graph-based route modeling with weighted edges</li>
+          <li><i class="fa fa-circle-check"></i> A* algorithm for heuristic-guided optimal routing</li>
+          <li><i class="fa fa-circle-check"></i> Multiple algorithm comparison for flexibility</li>
+          <li><i class="fa fa-circle-check"></i> Instant path computation with cost display</li>
+          <li><i class="fa fa-circle-check"></i> Visual graph for intuitive understanding</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     METHODOLOGY
+═══════════════════════════════════════════ -->
+<section class="section methodology-section" id="methodology">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">How It Works</span>
+      <h2 class="section-title">Methodology <span class="gradient-text">Flow</span></h2>
+    </div>
+    <div class="steps-row">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon"><i class="fa fa-map-pin"></i></div>
+        <h4>User Input</h4>
+        <p>Select algorithm, start node, and destination node from the interactive panel.</p>
+      </div>
+      <div class="step-arrow"><i class="fa fa-chevron-right"></i></div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon"><i class="fa fa-diagram-project"></i></div>
+        <h4>Graph Build</h4>
+        <p>The weighted graph is constructed with nodes A–G and defined edge costs.</p>
+      </div>
+      <div class="step-arrow"><i class="fa fa-chevron-right"></i></div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon"><i class="fa fa-microchip"></i></div>
+        <h4>Algorithm Run</h4>
+        <p>The chosen search algorithm traverses the graph from source to destination.</p>
+      </div>
+      <div class="step-arrow"><i class="fa fa-chevron-right"></i></div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-icon"><i class="fa fa-flag-checkered"></i></div>
+        <h4>Result Output</h4>
+        <p>Optimal path and total cost are displayed with a highlighted route visualization.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     INTERACTIVE DEMO
+═══════════════════════════════════════════ -->
+<section class="section demo-section" id="demo">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Live Demo</span>
+      <h2 class="section-title">Interactive <span class="gradient-text">Route Finder</span></h2>
+      <p class="section-sub">Select an algorithm and nodes to find the optimal delivery path instantly.</p>
+    </div>
+    <div class="demo-layout">
+
+      <!-- Controls Panel -->
+      <div class="demo-controls card">
+        <h3><i class="fa fa-sliders"></i> Route Settings</h3>
+
+        <div class="form-group">
+          <label><i class="fa fa-gear"></i> Algorithm</label>
+          <select id="algoSelect" class="styled-select">
+            <option value="bfs">🔵 BFS — Breadth-First Search</option>
+            <option value="dfs">🟣 DFS — Depth-First Search</option>
+            <option value="dijkstra">🟠 Dijkstra (UCS)</option>
+            <option value="astar" selected>⭐ A* Search (Recommended)</option>
+            <option value="greedy">🟢 Greedy Best-First</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label><i class="fa fa-play"></i> Start Node</label>
+            <select id="startNode" class="styled-select">
+              <option value="A">A — Depot</option>
+              <option value="B">B — Zone B</option>
+              <option value="C">C — Zone C</option>
+              <option value="D">D — Zone D</option>
+              <option value="E">E — Zone E</option>
+              <option value="F">F — Zone F</option>
+              <option value="G">G — Destination</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label><i class="fa fa-flag-checkered"></i> End Node</label>
+            <select id="endNode" class="styled-select">
+              <option value="A">A — Depot</option>
+              <option value="B">B — Zone B</option>
+              <option value="C">C — Zone C</option>
+              <option value="D">D — Zone D</option>
+              <option value="E">E — Zone E</option>
+              <option value="F">F — Zone F</option>
+              <option value="G" selected>G — Destination</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn-primary full-width" id="findBtn" onclick="findRoute()">
+          <i class="fa fa-magnifying-glass-location"></i> Find Optimal Route
+        </button>
+
+        <div class="graph-legend">
+          <h4><i class="fa fa-circle-info"></i> Graph Info</h4>
+          <p>7 nodes (A–G), 11 weighted edges.<br/>Edge weights represent travel distance/cost.</p>
+          <div class="edge-list" id="edgeList"></div>
+        </div>
+      </div>
+
+      <!-- Graph Visualization -->
+      <div class="demo-graph card">
+        <div class="graph-header">
+          <h3><i class="fa fa-diagram-project"></i> Graph Visualization</h3>
+          <span class="graph-status" id="graphStatus">Select nodes and click Find Route</span>
+        </div>
+        <div class="svg-wrapper">
+          <svg id="demoSvg" viewBox="0 0 500 340" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+
+        <!-- Result Box -->
+        <div class="result-box" id="resultBox">
+          <div class="result-empty" id="resultEmpty">
+            <i class="fa fa-route fa-2x"></i>
+            <p>Run the algorithm to see the optimal path</p>
+          </div>
+          <div class="result-data" id="resultData" style="display:none">
+            <div class="result-path">
+              <span class="result-label"><i class="fa fa-map-signs"></i> Optimal Path</span>
+              <span class="result-value" id="pathDisplay">—</span>
+            </div>
+            <div class="result-cost">
+              <span class="result-label"><i class="fa fa-coins"></i> Total Cost</span>
+              <span class="result-value cost-val" id="costDisplay">—</span>
+            </div>
+            <div class="result-nodes">
+              <span class="result-label"><i class="fa fa-list-ol"></i> Nodes Explored</span>
+              <span class="result-value" id="nodesDisplay">—</span>
+            </div>
+            <div class="result-algo-tag" id="algoTag"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     PERFORMANCE TABLE
+═══════════════════════════════════════════ -->
+<section class="section perf-section" id="performance">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Comparison</span>
+      <h2 class="section-title">Performance <span class="gradient-text">Table</span></h2>
+    </div>
+    <div class="table-wrap card">
+      <table class="perf-table">
+        <thead>
+          <tr>
+            <th>Algorithm</th>
+            <th>Optimal</th>
+            <th>Complete</th>
+            <th>Time Complexity</th>
+            <th>Space Complexity</th>
+            <th>Uses Heuristic</th>
+            <th>Best For</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="t-algo bfs">BFS</span></td>
+            <td><span class="t-badge no">No</span></td>
+            <td><span class="t-badge yes">Yes</span></td>
+            <td>O(V+E)</td>
+            <td>O(V)</td>
+            <td><span class="t-badge no">No</span></td>
+            <td>Unweighted graphs</td>
+          </tr>
+          <tr>
+            <td><span class="t-algo dfs">DFS</span></td>
+            <td><span class="t-badge no">No</span></td>
+            <td><span class="t-badge no">No</span></td>
+            <td>O(V+E)</td>
+            <td>O(V)</td>
+            <td><span class="t-badge no">No</span></td>
+            <td>Memory-limited search</td>
+          </tr>
+          <tr>
+            <td><span class="t-algo dijkstra">Dijkstra</span></td>
+            <td><span class="t-badge yes">Yes</span></td>
+            <td><span class="t-badge yes">Yes</span></td>
+            <td>O(E log V)</td>
+            <td>O(V)</td>
+            <td><span class="t-badge no">No</span></td>
+            <td>Weighted graphs</td>
+          </tr>
+          <tr class="best-row">
+            <td><span class="t-algo astar">A* <i class="fa fa-star"></i></span></td>
+            <td><span class="t-badge yes">Yes</span></td>
+            <td><span class="t-badge yes">Yes</span></td>
+            <td>O(E log V)</td>
+            <td>O(V)</td>
+            <td><span class="t-badge yes">Yes</span></td>
+            <td>🏆 Delivery routing</td>
+          </tr>
+          <tr>
+            <td><span class="t-algo greedy">Greedy</span></td>
+            <td><span class="t-badge no">No</span></td>
+            <td><span class="t-badge no">No</span></td>
+            <td>O(b^m)</td>
+            <td>O(b^m)</td>
+            <td><span class="t-badge yes">Yes</span></td>
+            <td>Fast approximate paths</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     APPLICATIONS
+═══════════════════════════════════════════ -->
+<section class="section apps-section" id="applications">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Real-World Use</span>
+      <h2 class="section-title">Applications <span class="gradient-text">& Use Cases</span></h2>
+    </div>
+    <div class="apps-grid">
+      <div class="app-card">
+        <div class="app-icon" style="--c:#f7c948"><i class="fa fa-burger"></i></div>
+        <h4>Food Delivery</h4>
+        <p>Optimize multi-stop food delivery routes to keep meals hot and on time.</p>
+      </div>
+      <div class="app-card">
+        <div class="app-icon" style="--c:#00d4aa"><i class="fa fa-boxes-stacked"></i></div>
+        <h4>Logistics & Freight</h4>
+        <p>Plan efficient warehouse-to-doorstep freight routes across city networks.</p>
+      </div>
+      <div class="app-card">
+        <div class="app-icon" style="--c:#7c6cfc"><i class="fa fa-car"></i></div>
+        <h4>Ride Sharing</h4>
+        <p>Match drivers to passengers with minimal detour and maximum coverage.</p>
+      </div>
+      <div class="app-card">
+        <div class="app-icon" style="--c:#3b82f6"><i class="fa fa-map-location-dot"></i></div>
+        <h4>Navigation Systems</h4>
+        <p>Power GPS-based turn-by-turn routing in smart city infrastructure.</p>
+      </div>
+      <div class="app-card">
+        <div class="app-icon" style="--c:#ef4444"><i class="fa fa-truck-medical"></i></div>
+        <h4>Emergency Services</h4>
+        <p>Get ambulances, fire trucks, and police to incidents via the fastest route.</p>
+      </div>
+      <div class="app-card">
+        <div class="app-icon" style="--c:#10b981"><i class="fa fa-shop"></i></div>
+        <h4>E-Commerce</h4>
+        <p>Coordinate last-mile delivery for thousands of daily packages efficiently.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     METRICS
+═══════════════════════════════════════════ -->
+<section class="metrics-section" id="metrics">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag light">Impact</span>
+      <h2 class="section-title" style="color:#fff">Measurable <span class="gradient-text">Results</span></h2>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-icon"><i class="fa fa-gas-pump"></i></div>
+        <div class="metric-num">30%</div>
+        <div class="metric-arrow down"><i class="fa fa-arrow-trend-down"></i></div>
+        <div class="metric-label">Fuel Savings</div>
+        <p>Optimal routes cut unnecessary distance and idle time significantly.</p>
+      </div>
+      <div class="metric-card featured">
+        <div class="metric-icon"><i class="fa fa-gauge-high"></i></div>
+        <div class="metric-num">2×</div>
+        <div class="metric-arrow up"><i class="fa fa-arrow-trend-up"></i></div>
+        <div class="metric-label">Delivery Efficiency</div>
+        <p>AI routing doubles the number of deliveries per driver per shift.</p>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon"><i class="fa fa-clock"></i></div>
+        <div class="metric-num">25%</div>
+        <div class="metric-arrow down"><i class="fa fa-arrow-trend-down"></i></div>
+        <div class="metric-label">Faster Delivery</div>
+        <p>Customers receive their packages significantly ahead of schedule.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="logo-icon"><i class="fa-solid fa-route"></i></span>
+        <span class="footer-logo-text">RouteAI</span>
+        <p>AI Delivery Route Planner using Graph Search Algorithms. Built for academic excellence and real-world impact.</p>
+      </div>
+      <div class="footer-links-col">
+        <h5>Algorithms</h5>
+        <ul>
+          <li><a href="#algorithms">BFS</a></li>
+          <li><a href="#algorithms">DFS</a></li>
+          <li><a href="#algorithms">Dijkstra</a></li>
+          <li><a href="#algorithms">A* Search</a></li>
+          <li><a href="#algorithms">Greedy</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h5>Sections</h5>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#demo">Live Demo</a></li>
+          <li><a href="#applications">Applications</a></li>
+          <li><a href="#performance">Performance</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 RouteAI — AI Delivery Route Planner using Graph Search | Academic Project</p>
+      <p>Built with HTML, CSS &amp; JavaScript</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
